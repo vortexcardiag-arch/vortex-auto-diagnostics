@@ -1,6 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 import { Cpu, Wrench, Copy, Key, ChevronRight, Globe, Phone, Mail } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -53,6 +59,9 @@ type Translations = {
   kvkLabel: string;
   footer: string;
   waMessage: string;
+  faqTitle: string;
+  faqSubtitle: string;
+  faqs: { q: string; a: string }[];
 };
 
 const T: Record<LangCode, Translations> = {
@@ -101,6 +110,15 @@ const T: Record<LangCode, Translations> = {
     kvkLabel: "KvK / Kamer van Koophandel",
     footer: "ALLE SYSTEMEN NOMINAAL.",
     waMessage: "Hallo, ik heb een vraag over uw mobiele autodiagnostiek service. Kunt u mij helpen?",
+    faqTitle: "Veelgestelde Vragen",
+    faqSubtitle: "VEELGESTELDE_VRAGEN",
+    faqs: [
+      { q: "Met welke automerken werkt u?", a: "Wij werken met alle grote Europese merken: VAG-groep (VW, Audi, Seat, Škoda), BMW, Mercedes-Benz, Renault, Peugeot, Citroën, Ford, Opel, Fiat en meer." },
+      { q: "Hoe snel kunt u naar onze garage komen?", a: "In de meeste gevallen komen wij dezelfde dag of de volgende dag. Voor spoed kunt u ons direct benaderen via WhatsApp." },
+      { q: "Brengt u uw eigen apparatuur mee?", a: "Ja, wij arriveren volledig uitgerust met professionele master-diagnose hardware en dealer-grade software. U hoeft niets voor te bereiden." },
+      { q: "Wat zijn uw tarieven?", a: "De prijs hangt af van de benodigde dienst. Neem contact op voor een offerte — wij bespreken het probleem eerst en geven een duidelijke prijs voordat wij beginnen." },
+      { q: "Kunt u componentbeveiliging op VAG/BMW verwijderen?", a: "Ja, wij zijn gespecialiseerd in componentbeveiligingsverwijdering, IMMO-aanpassing en sleutelprogrammering voor VAG- en BMW-platformen met toegang op dealerniveau." },
+    ],
   },
   en: {
     navContact: "[ CONTACT ]",
@@ -147,6 +165,15 @@ const T: Record<LangCode, Translations> = {
     kvkLabel: "KvK / Chamber of Commerce",
     footer: "ALL SYSTEMS NOMINAL.",
     waMessage: "Hello, I have a question about your mobile car diagnostics service. Can you help me?",
+    faqTitle: "Frequently Asked Questions",
+    faqSubtitle: "FAQ",
+    faqs: [
+      { q: "Which car brands do you work with?", a: "We work with all major European brands: VAG group (VW, Audi, Seat, Škoda), BMW, Mercedes-Benz, Renault, Peugeot, Citroën, Ford, Opel, Fiat, and more." },
+      { q: "How quickly can you come to our garage?", a: "In most cases we respond same day or next day in Noord Brabant. For urgent cases, contact us directly via WhatsApp." },
+      { q: "Do you bring your own equipment?", a: "Yes, we arrive fully equipped with professional master-level diagnostic hardware and dealer-grade software. No preparation needed on your end." },
+      { q: "What do you charge?", a: "Pricing depends on the service required. Contact us for a quote — we discuss the issue first and provide a clear price before we start." },
+      { q: "Can you remove component protection on VAG/BMW?", a: "Yes, we specialise in component protection removal, IMMO adaptation, and key programming for VAG and BMW platforms using dealer-level access." },
+    ],
   },
   de: {
     navContact: "[ KONTAKT ]",
@@ -193,6 +220,15 @@ const T: Record<LangCode, Translations> = {
     kvkLabel: "KvK / Handelskammer",
     footer: "ALLE SYSTEME NOMINAL.",
     waMessage: "Hallo, ich habe eine Frage zu Ihrem mobilen KFZ-Diagnoseservice. Können Sie mir helfen?",
+    faqTitle: "Häufig Gestellte Fragen",
+    faqSubtitle: "HÄUFIGE_FRAGEN",
+    faqs: [
+      { q: "Mit welchen Automarken arbeiten Sie?", a: "Wir arbeiten mit allen großen europäischen Marken: VAG-Gruppe (VW, Audi, Seat, Škoda), BMW, Mercedes-Benz, Renault, Peugeot, Citroën, Ford, Opel, Fiat und mehr." },
+      { q: "Wie schnell können Sie zu unserer Werkstatt kommen?", a: "In den meisten Fällen kommen wir am selben oder nächsten Tag in Noord Brabant. Für dringende Fälle kontaktieren Sie uns direkt über WhatsApp." },
+      { q: "Bringen Sie Ihre eigene Ausrüstung mit?", a: "Ja, wir kommen vollständig ausgestattet mit professioneller Master-Diagnose-Hardware und Händler-Software. Sie müssen nichts vorbereiten." },
+      { q: "Was berechnen Sie?", a: "Der Preis hängt vom benötigten Service ab. Kontaktieren Sie uns für ein Angebot — wir besprechen das Problem zuerst und nennen einen klaren Preis, bevor wir beginnen." },
+      { q: "Können Sie den Komponentenschutz bei VAG/BMW entfernen?", a: "Ja, wir sind spezialisiert auf Komponentenschutzentfernung, IMMO-Anpassung und Schlüsselprogrammierung für VAG- und BMW-Plattformen auf Händlerniveau." },
+    ],
   },
   fr: {
     navContact: "[ CONTACT ]",
@@ -239,6 +275,15 @@ const T: Record<LangCode, Translations> = {
     kvkLabel: "KvK / Chambre de Commerce",
     footer: "TOUS SYSTÈMES NOMINAUX.",
     waMessage: "Bonjour, j'ai une question sur votre service de diagnostic automobile mobile. Pouvez-vous m'aider?",
+    faqTitle: "Questions Fréquentes",
+    faqSubtitle: "QUESTIONS_FRÉQUENTES",
+    faqs: [
+      { q: "Avec quelles marques de voiture travaillez-vous?", a: "Nous travaillons avec toutes les grandes marques européennes: groupe VAG (VW, Audi, Seat, Škoda), BMW, Mercedes-Benz, Renault, Peugeot, Citroën, Ford, Opel, Fiat et plus." },
+      { q: "Combien de temps faut-il pour venir dans notre garage?", a: "Dans la plupart des cas, nous intervenons le jour même ou le lendemain dans Noord Brabant. Pour les urgences, contactez-nous directement via WhatsApp." },
+      { q: "Apportez-vous votre propre équipement?", a: "Oui, nous arrivons entièrement équipés avec du matériel de diagnostic professionnel et des logiciels de niveau concessionnaire. Aucune préparation nécessaire." },
+      { q: "Quels sont vos tarifs?", a: "Le prix dépend du service requis. Contactez-nous pour un devis — nous discutons d'abord du problème et fournissons un prix clair avant de commencer." },
+      { q: "Pouvez-vous supprimer la protection de composants VAG/BMW?", a: "Oui, nous sommes spécialisés dans la suppression de la protection de composants, l'adaptation IMMO et la programmation de clés pour les plateformes VAG et BMW." },
+    ],
   },
   ar: {
     navContact: "[ تواصل ]",
@@ -285,6 +330,15 @@ const T: Record<LangCode, Translations> = {
     kvkLabel: "KvK / غرفة التجارة",
     footer: "جميع الأنظمة تعمل بشكل طبيعي.",
     waMessage: "مرحباً، لدي سؤال حول خدمة تشخيص السيارات المتنقلة. هل يمكنكم مساعدتي؟",
+    faqTitle: "الأسئلة الشائعة",
+    faqSubtitle: "الأسئلة_الشائعة",
+    faqs: [
+      { q: "ما هي ماركات السيارات التي تتعاملون معها؟", a: "نتعامل مع جميع الماركات الأوروبية الكبرى: مجموعة VAG (فولكسواغن، أودي، سيات، شكودا)، بي إم دبليو، مرسيدس بنز، رينو، بيجو، سيتروين، فورد، أوبل، فيات وأكثر." },
+      { q: "كم من الوقت يستغرق الوصول إلى ورشتنا؟", a: "في معظم الحالات نصل في نفس اليوم أو اليوم التالي في منطقة نورد برابانت. للحالات العاجلة، تواصل معنا مباشرة عبر واتساب." },
+      { q: "هل تحضرون معداتكم الخاصة؟", a: "نعم، نصل مجهزين بالكامل بأجهزة تشخيص احترافية وبرامج على مستوى الوكالة. لا تحتاج إلى أي تحضير مسبق من جانبك." },
+      { q: "ما هي أسعاركم؟", a: "يعتمد السعر على الخدمة المطلوبة. تواصل معنا للحصول على عرض سعر — نناقش المشكلة أولاً ونقدم سعراً واضحاً قبل البدء." },
+      { q: "هل يمكنكم إزالة حماية المكونات على VAG/BMW؟", a: "نعم، نتخصص في إزالة حماية المكونات وتكييف IMMO وبرمجة المفاتيح لمنصات VAG وBMW باستخدام وصول على مستوى الوكالة." },
+    ],
   },
 };
 
@@ -511,8 +565,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="py-32 px-6 bg-card border-t border-border">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-16">
+            <h2 className="text-4xl font-bold tracking-tight">{t.faqTitle}</h2>
+            <div className="flex items-center gap-3 mt-3">
+              <div className="w-12 h-[2px] red-metal-line" />
+              <p className="text-muted-foreground font-mono text-xs tracking-widest">{t.faqSubtitle}</p>
+            </div>
+          </div>
+
+          <Accordion type="single" collapsible className="max-w-3xl space-y-2">
+            {t.faqs.map((faq, i) => (
+              <AccordionItem
+                key={i}
+                value={`faq-${i}`}
+                className="border border-border bg-background px-6 rounded-none data-[state=open]:border-primary/40 transition-colors"
+                data-testid={`faq-item-${i}`}
+              >
+                <AccordionTrigger className="text-start font-semibold hover:text-primary hover:no-underline transition-colors py-5 gap-4">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed pb-5 text-sm">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
       {/* Contact Section */}
-      <section id="contact" className="py-32 px-6 bg-card border-t border-border">
+      <section id="contact" className="py-32 px-6 border-t border-border">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
           <div>
             <h2 className="text-4xl font-bold tracking-tight mb-4">{t.contactTitle}</h2>
