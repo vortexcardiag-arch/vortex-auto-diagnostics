@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Cpu, Wrench, Copy, Key, ChevronRight, Globe } from "lucide-react";
+import { Cpu, Wrench, Copy, Key, ChevronRight, Globe, Phone, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -30,6 +30,7 @@ const LANGUAGES: { code: LangCode; label: string }[] = [
 type Translations = {
   navContact: string;
   badge: string;
+  tagline: string;
   headline: string;
   subheadline: string;
   cta: string;
@@ -47,6 +48,7 @@ type Translations = {
   submitBtn: string;
   successMsg: string;
   emailLabel: string;
+  phoneContactLabel: string;
   kvkLabel: string;
   footer: string;
 };
@@ -55,6 +57,7 @@ const T: Record<LangCode, Translations> = {
   nl: {
     navContact: "[ CONTACT ]",
     badge: "SYSTEEM ONLINE",
+    tagline: "PROFESSIONEEL. PRECIES. KRACHTIG.",
     headline: "Professionele Mobiele Autodiagnostiek & ECU Tuning",
     subheadline:
       "Geavanceerde software op dealerniveau, module klonen en chiptuning direct op uw werkplaatsvloer. Heel Noord Brabant.",
@@ -92,12 +95,14 @@ const T: Record<LangCode, Translations> = {
     submitBtn: "VERZOEK VERZENDEN",
     successMsg: "Bericht verzonden. Wij nemen spoedig contact op.",
     emailLabel: "E-MAIL",
+    phoneContactLabel: "TELEFOON",
     kvkLabel: "KvK / Kamer van Koophandel",
     footer: "ALLE SYSTEMEN NOMINAAL.",
   },
   en: {
     navContact: "[ CONTACT ]",
     badge: "SYSTEM ONLINE",
+    tagline: "PROFESSIONAL. PRECISE. POWERFUL.",
     headline: "Professional Mobile Car Diagnostics & ECU Tuning",
     subheadline:
       "Advanced dealer-level software solutions, module cloning, and chiptuning delivered straight to your workshop floor. All of Noord Brabant.",
@@ -135,12 +140,14 @@ const T: Record<LangCode, Translations> = {
     submitBtn: "TRANSMIT REQUEST",
     successMsg: "Message sent. We will contact you shortly.",
     emailLabel: "EMAIL",
+    phoneContactLabel: "PHONE",
     kvkLabel: "KvK / Chamber of Commerce",
     footer: "ALL SYSTEMS NOMINAL.",
   },
   de: {
     navContact: "[ KONTAKT ]",
     badge: "SYSTEM ONLINE",
+    tagline: "PROFESSIONELL. PRÄZISE. KRAFTVOLL.",
     headline: "Professionelle Mobile KFZ-Diagnose & ECU Tuning",
     subheadline:
       "Modernste Diagnoselösungen auf Händlerniveau, Modul-Klonen und Chiptuning direkt in Ihrer Werkstatt. Ganz Noord Brabant.",
@@ -178,12 +185,14 @@ const T: Record<LangCode, Translations> = {
     submitBtn: "ANFRAGE SENDEN",
     successMsg: "Nachricht gesendet. Wir melden uns in Kürze.",
     emailLabel: "E-MAIL",
+    phoneContactLabel: "TELEFON",
     kvkLabel: "KvK / Handelskammer",
     footer: "ALLE SYSTEME NOMINAL.",
   },
   fr: {
     navContact: "[ CONTACT ]",
     badge: "SYSTÈME EN LIGNE",
+    tagline: "PROFESSIONNEL. PRÉCIS. PUISSANT.",
     headline: "Diagnostic Automobile Mobile Professionnel & Tuning ECU",
     subheadline:
       "Solutions logicielles de niveau concessionnaire, clonage de modules et chiptuning directement dans votre atelier. Tout Noord Brabant.",
@@ -221,12 +230,14 @@ const T: Record<LangCode, Translations> = {
     submitBtn: "ENVOYER LA DEMANDE",
     successMsg: "Message envoyé. Nous vous contacterons sous peu.",
     emailLabel: "E-MAIL",
+    phoneContactLabel: "TÉLÉPHONE",
     kvkLabel: "KvK / Chambre de Commerce",
     footer: "TOUS SYSTÈMES NOMINAUX.",
   },
   ar: {
     navContact: "[ تواصل ]",
     badge: "النظام متصل",
+    tagline: "احترافي. دقيق. قوي.",
     headline: "تشخيص احترافي متنقل للسيارات وضبط وحدة ECU",
     subheadline:
       "حلول برمجية متطورة بمستوى الوكالة، استنساخ الوحدات وضبط الشرائح مباشرة في ورشتك. منطقة نورد برابانت بأكملها.",
@@ -264,6 +275,7 @@ const T: Record<LangCode, Translations> = {
     submitBtn: "إرسال الطلب",
     successMsg: "تم إرسال الرسالة. سنتواصل معك قريباً.",
     emailLabel: "البريد الإلكتروني",
+    phoneContactLabel: "الهاتف",
     kvkLabel: "KvK / غرفة التجارة",
     footer: "جميع الأنظمة تعمل بشكل طبيعي.",
   },
@@ -287,9 +299,7 @@ export default function Home() {
 
   useEffect(() => {
     document.documentElement.dir = isRtl ? "rtl" : "ltr";
-    return () => {
-      document.documentElement.dir = "ltr";
-    };
+    return () => { document.documentElement.dir = "ltr"; };
   }, [isRtl]);
 
   useEffect(() => {
@@ -320,35 +330,41 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-white">
 
       {/* Navbar */}
-      <nav className="fixed top-0 w-full z-50 bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 shrink-0">
-            <Cpu className="w-5 h-5 text-primary" />
-            <span className="font-bold text-lg tracking-tight">
-              VORTEX<span className="text-primary">.AUTO</span>
+      <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+
+          {/* Full business name */}
+          <div className="flex items-center gap-2 min-w-0">
+            <Cpu className="w-4 h-4 text-primary shrink-0" />
+            <span className="font-black tracking-tight leading-none text-[11px] sm:text-sm md:text-base uppercase">
+              <span className="chrome-text">Vortex</span>{" "}
+              <span className="text-foreground/90">Auto</span>{" "}
+              <span className="chrome-text">Diagnostics</span>
+              <span className="text-primary"> &</span>{" "}
+              <span className="chrome-text">Tuning</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             {/* Language switcher */}
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setDropdownOpen((o) => !o)}
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-border hover:border-primary/50 text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
+                className="flex items-center gap-1 px-2.5 py-1.5 border border-border hover:border-primary/60 text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
                 data-testid="button-language-switcher"
                 aria-label="Switch language"
               >
-                <Globe className="w-3.5 h-3.5" />
+                <Globe className="w-3 h-3" />
                 {lang.toUpperCase()}
               </button>
               {dropdownOpen && (
-                <div className="absolute top-full mt-1 end-0 bg-card border border-border shadow-xl z-50 min-w-[80px]">
+                <div className="absolute top-full mt-1 end-0 bg-card border border-border shadow-2xl z-50 min-w-[72px]">
                   {LANGUAGES.map(({ code, label }) => (
                     <button
                       key={code}
                       onClick={() => { setLang(code); setDropdownOpen(false); }}
                       className={`w-full text-start px-4 py-2 font-mono text-xs transition-colors hover:bg-primary/10 hover:text-primary ${
-                        code === lang ? "text-primary bg-primary/5" : "text-muted-foreground"
+                        code === lang ? "text-primary bg-primary/8" : "text-muted-foreground"
                       }`}
                       data-testid={`button-lang-${code}`}
                     >
@@ -361,7 +377,7 @@ export default function Home() {
 
             <Button
               variant="ghost"
-              className="font-mono text-xs shrink-0"
+              className="font-mono text-xs px-2 sm:px-4 hidden sm:flex"
               onClick={scrollToContact}
               data-testid="button-nav-contact"
             >
@@ -372,30 +388,47 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 md:pt-48 md:pb-32 px-6">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs">
+      <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 overflow-hidden">
+        {/* Red glow behind */}
+        <div className="absolute top-1/3 start-1/4 w-[600px] h-[400px] bg-primary/8 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary font-mono text-xs">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               {t.badge}
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tighter">
-              <span className="text-transparent bg-clip-text bg-gradient-to-br from-[hsl(4,72%,58%)] via-[hsl(4,72%,44%)] to-[hsl(4,60%,28%)]">
-                Vortex Auto
-              </span>
-              <br />
-              <span className="text-foreground">Diagnostics & Tuning</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-              {t.headline}
+
+            {/* Chrome wordmark */}
+            <div>
+              <div className="text-5xl md:text-7xl font-black leading-none tracking-tighter uppercase mb-1">
+                <span className="chrome-text">VORTEX</span>
+              </div>
+              <div className="text-xl md:text-3xl font-bold tracking-widest text-foreground/80 uppercase mb-1">
+                AUTO DIAGNOSTICS
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-px flex-1 red-metal-line opacity-70" />
+                <span className="text-primary font-bold tracking-[0.3em] text-sm uppercase">
+                  & TUNING
+                </span>
+                <div className="h-px flex-1 red-metal-line opacity-70" />
+              </div>
+            </div>
+
+            {/* Tagline */}
+            <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground">
+              {t.tagline}
             </p>
-            <p className="text-base text-muted-foreground/80 max-w-lg leading-relaxed">
+
+            <p className="text-base md:text-lg text-muted-foreground max-w-lg leading-relaxed">
               {t.subheadline}
             </p>
+
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Button
                 size="lg"
-                className="h-14 px-8 text-base font-medium rounded-none bg-primary hover:bg-primary/85 transition-colors"
+                className="h-13 px-8 text-base font-bold rounded-none bg-primary hover:bg-primary/85 transition-colors tracking-wide"
                 onClick={scrollToContact}
                 data-testid="button-contact-hero"
               >
@@ -404,15 +437,18 @@ export default function Home() {
             </div>
           </div>
 
+          {/* Diagnostic terminal panel */}
           <div className="hidden md:block relative">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/15 to-transparent opacity-60 blur-3xl rounded-full"></div>
+            <div className="absolute inset-0 bg-primary/6 blur-3xl rounded-full" />
             <div className="border border-border bg-card p-6 relative z-10 shadow-2xl overflow-hidden group">
-              <div className="absolute top-0 start-0 w-1 h-full bg-gradient-to-b from-[hsl(4,72%,58%)] to-[hsl(4,60%,28%)]"></div>
-              <div className="font-mono text-sm text-muted-foreground space-y-2 opacity-70 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-0 start-0 w-1 h-full red-metal-line" />
+              <div className="absolute top-0 start-0 w-full h-px red-metal-line opacity-60" />
+              <div className="font-mono text-sm text-muted-foreground space-y-2 opacity-70 group-hover:opacity-100 transition-opacity duration-500">
+                <p className="chrome-text text-xs tracking-widest mb-4">// VORTEX DIAGNOSTIC ENGINE v3.2</p>
                 <p>{`> INIT DIAGNOSTIC SEQUENCE...`}</p>
                 <p>{`> SCANNING MODULES [OK]`}</p>
                 <p>{`> READING DTCs...`}</p>
-                <p className="text-destructive">{`> 2 FAULTS DETECTED IN ENGINE CONTROL MODULE`}</p>
+                <p className="text-primary">{`> 2 FAULTS DETECTED: ECM / BCM`}</p>
                 <p>{`> ESTABLISHING SECURE CONNECTION...`}</p>
                 <p className="text-primary animate-pulse">{`> AWAITING INPUT_`}</p>
               </div>
@@ -425,8 +461,8 @@ export default function Home() {
       <section className="py-24 bg-card border-y border-border">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl">
-            <h2 className="text-3xl font-bold mb-6 flex items-center gap-3">
-              <div className="w-8 h-1 bg-gradient-to-r from-[hsl(4,72%,58%)] to-[hsl(4,60%,28%)] shrink-0"></div>
+            <h2 className="text-3xl font-bold mb-6 flex items-center gap-4">
+              <div className="w-8 h-[3px] red-metal-line shrink-0" />
               {t.aboutTitle}
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed">{t.aboutBody}</p>
@@ -435,26 +471,31 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-32 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-32 px-6 relative overflow-hidden">
+        <div className="absolute end-0 top-1/2 w-[400px] h-[400px] bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="mb-16">
             <h2 className="text-4xl font-bold tracking-tight">{t.servicesTitle}</h2>
-            <p className="text-muted-foreground font-mono mt-4">{t.servicesSubtitle}</p>
+            <div className="flex items-center gap-3 mt-3">
+              <div className="w-12 h-[2px] red-metal-line" />
+              <p className="text-muted-foreground font-mono text-xs tracking-widest">{t.servicesSubtitle}</p>
+            </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-5">
             {t.services.map((service, i) => {
               const Icon = serviceIcons[i];
               return (
                 <Card
                   key={i}
-                  className="bg-card border-border hover:border-primary/50 transition-all duration-300 group rounded-none"
+                  className="bg-card border-border hover:border-primary/50 transition-all duration-300 group rounded-none relative overflow-hidden"
                   data-testid={`card-service-${i}`}
                 >
+                  <div className="absolute top-0 start-0 w-[3px] h-0 group-hover:h-full red-metal-line transition-all duration-500" />
                   <CardContent className="p-8">
-                    <Icon className="w-10 h-10 text-primary mb-6 group-hover:scale-110 transition-transform duration-300" />
-                    <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                    <p className="text-muted-foreground">{service.desc}</p>
+                    <Icon className="w-9 h-9 text-primary mb-5 group-hover:scale-110 transition-transform duration-300" />
+                    <h3 className="text-lg font-bold mb-3">{service.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
                   </CardContent>
                 </Card>
               );
@@ -467,37 +508,51 @@ export default function Home() {
       <section id="contact" className="py-32 px-6 bg-card border-t border-border">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
           <div>
-            <h2 className="text-4xl font-bold tracking-tight mb-6">{t.contactTitle}</h2>
-            <p className="text-muted-foreground mb-12 max-w-md">{t.contactDesc}</p>
+            <h2 className="text-4xl font-bold tracking-tight mb-4">{t.contactTitle}</h2>
+            <div className="w-12 h-[2px] red-metal-line mb-8" />
+            <p className="text-muted-foreground mb-10 max-w-md">{t.contactDesc}</p>
 
-            <div className="space-y-4 font-mono text-sm">
-              <div className="flex items-center gap-4 border border-border p-4">
-                <span className="text-muted-foreground shrink-0">{t.emailLabel}:</span>
+            <div className="space-y-3 font-mono text-sm">
+              <div className="flex items-center gap-4 border border-border p-4 hover:border-primary/40 transition-colors">
+                <Phone className="w-4 h-4 text-primary shrink-0" />
+                <span className="text-muted-foreground shrink-0 text-xs">{t.phoneContactLabel}:</span>
                 <a
-                  href="mailto:info@vortexautodiagnostics.nl"
+                  href="tel:0644150208"
+                  className="text-foreground hover:text-primary transition-colors"
+                  data-testid="link-phone"
+                >
+                  0644150208
+                </a>
+              </div>
+              <div className="flex items-center gap-4 border border-border p-4 hover:border-primary/40 transition-colors">
+                <Mail className="w-4 h-4 text-primary shrink-0" />
+                <span className="text-muted-foreground shrink-0 text-xs">{t.emailLabel}:</span>
+                <a
+                  href="mailto:vortexcardiag@gmail.com"
                   className="text-primary hover:underline transition-all break-all"
                   data-testid="link-email"
                 >
-                  info@vortexautodiagnostics.nl
+                  vortexcardiag@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-4 border border-border p-4">
-                <span className="text-muted-foreground shrink-0">{t.kvkLabel}:</span>
+                <Cpu className="w-4 h-4 text-muted-foreground shrink-0" />
+                <span className="text-muted-foreground shrink-0 text-xs">{t.kvkLabel}:</span>
                 <span className="text-foreground">99894343</span>
               </div>
             </div>
           </div>
 
           <div className="bg-background border border-border p-8 relative">
-            <div className="absolute top-0 start-0 w-full h-1 bg-gradient-to-r from-[hsl(4,72%,58%)] to-[hsl(4,60%,28%)]"></div>
+            <div className="absolute top-0 start-0 w-full h-[3px] red-metal-line" />
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                 <FormField
                   control={form.control}
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground">
+                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground tracking-wider">
                         {t.nameLabel}
                       </FormLabel>
                       <FormControl>
@@ -511,13 +566,12 @@ export default function Home() {
                     </FormItem>
                   )}
                 />
-
                 <FormField
                   control={form.control}
                   name="garageName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground">
+                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground tracking-wider">
                         {t.garageLabel}
                       </FormLabel>
                       <FormControl>
@@ -531,13 +585,12 @@ export default function Home() {
                     </FormItem>
                   )}
                 />
-
                 <FormField
                   control={form.control}
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground">
+                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground tracking-wider">
                         {t.phoneLabel}
                       </FormLabel>
                       <FormControl>
@@ -552,18 +605,17 @@ export default function Home() {
                     </FormItem>
                   )}
                 />
-
                 <FormField
                   control={form.control}
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground">
+                      <FormLabel className="font-mono uppercase text-xs text-muted-foreground tracking-wider">
                         {t.messageLabel}
                       </FormLabel>
                       <FormControl>
                         <Textarea
-                          className="min-h-[120px] bg-card border-border focus-visible:ring-primary rounded-none resize-none"
+                          className="min-h-[110px] bg-card border-border focus-visible:ring-primary rounded-none resize-none"
                           {...field}
                           data-testid="input-message"
                         />
@@ -572,7 +624,6 @@ export default function Home() {
                     </FormItem>
                   )}
                 />
-
                 <Button
                   type="submit"
                   className="w-full h-12 rounded-none bg-primary hover:bg-primary/85 font-mono text-sm tracking-widest transition-colors"
@@ -587,10 +638,19 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 border-t border-border text-center text-muted-foreground font-mono text-xs">
-        <p>
-          &copy; {new Date().getFullYear()} VORTEX AUTO DIAGNOSTICS & TUNING. {t.footer}
-        </p>
+      <footer className="py-8 border-t border-border">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <Cpu className="w-4 h-4 text-primary" />
+            <span className="font-black text-xs tracking-widest uppercase">
+              <span className="chrome-text">VORTEX</span>{" "}
+              <span className="text-foreground/70">AUTO DIAGNOSTICS & TUNING</span>
+            </span>
+          </div>
+          <p className="font-mono text-xs text-muted-foreground text-center">
+            &copy; {new Date().getFullYear()} — {t.footer}
+          </p>
+        </div>
       </footer>
     </div>
   );
