@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Cpu, Wrench, Copy, Key, ChevronRight, Globe, Phone, Mail } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -51,6 +52,7 @@ type Translations = {
   phoneContactLabel: string;
   kvkLabel: string;
   footer: string;
+  waMessage: string;
 };
 
 const T: Record<LangCode, Translations> = {
@@ -98,6 +100,7 @@ const T: Record<LangCode, Translations> = {
     phoneContactLabel: "TELEFOON",
     kvkLabel: "KvK / Kamer van Koophandel",
     footer: "ALLE SYSTEMEN NOMINAAL.",
+    waMessage: "Hallo, ik heb een vraag over uw mobiele autodiagnostiek service. Kunt u mij helpen?",
   },
   en: {
     navContact: "[ CONTACT ]",
@@ -143,6 +146,7 @@ const T: Record<LangCode, Translations> = {
     phoneContactLabel: "PHONE",
     kvkLabel: "KvK / Chamber of Commerce",
     footer: "ALL SYSTEMS NOMINAL.",
+    waMessage: "Hello, I have a question about your mobile car diagnostics service. Can you help me?",
   },
   de: {
     navContact: "[ KONTAKT ]",
@@ -188,6 +192,7 @@ const T: Record<LangCode, Translations> = {
     phoneContactLabel: "TELEFON",
     kvkLabel: "KvK / Handelskammer",
     footer: "ALLE SYSTEME NOMINAL.",
+    waMessage: "Hallo, ich habe eine Frage zu Ihrem mobilen KFZ-Diagnoseservice. Können Sie mir helfen?",
   },
   fr: {
     navContact: "[ CONTACT ]",
@@ -233,6 +238,7 @@ const T: Record<LangCode, Translations> = {
     phoneContactLabel: "TÉLÉPHONE",
     kvkLabel: "KvK / Chambre de Commerce",
     footer: "TOUS SYSTÈMES NOMINAUX.",
+    waMessage: "Bonjour, j'ai une question sur votre service de diagnostic automobile mobile. Pouvez-vous m'aider?",
   },
   ar: {
     navContact: "[ تواصل ]",
@@ -278,6 +284,7 @@ const T: Record<LangCode, Translations> = {
     phoneContactLabel: "الهاتف",
     kvkLabel: "KvK / غرفة التجارة",
     footer: "جميع الأنظمة تعمل بشكل طبيعي.",
+    waMessage: "مرحباً، لدي سؤال حول خدمة تشخيص السيارات المتنقلة. هل يمكنكم مساعدتي؟",
   },
 };
 
@@ -636,6 +643,19 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href={`https://wa.me/31644150208?text=${encodeURIComponent(t.waMessage)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        data-testid="button-whatsapp"
+        className="fixed bottom-6 end-6 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-mono text-xs font-bold px-4 py-3 shadow-2xl transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(37,211,102,0.4)]"
+      >
+        <SiWhatsapp className="w-5 h-5 shrink-0" />
+        <span className="hidden sm:inline tracking-wide uppercase">WhatsApp</span>
+      </a>
 
       {/* Footer */}
       <footer className="py-8 border-t border-border">
