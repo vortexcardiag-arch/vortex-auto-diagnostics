@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Cpu, Wrench, Copy, Key, ChevronRight, Globe, Phone, Mail } from "lucide-react";
+import { Cpu, Wrench, Copy, Key, ChevronRight, Phone, Mail } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import {
   Accordion,
@@ -26,12 +26,12 @@ import {
 
 type LangCode = "nl" | "en" | "de" | "fr" | "ar";
 
-const LANGUAGES: { code: LangCode; label: string }[] = [
-  { code: "nl", label: "NL" },
-  { code: "en", label: "EN" },
-  { code: "de", label: "DE" },
-  { code: "fr", label: "FR" },
-  { code: "ar", label: "AR" },
+const LANGUAGES: { code: LangCode; label: string; flag: string }[] = [
+  { code: "nl", label: "NL", flag: "🇳🇱" },
+  { code: "en", label: "EN", flag: "🇬🇧" },
+  { code: "de", label: "DE", flag: "🇩🇪" },
+  { code: "fr", label: "FR", flag: "🇫🇷" },
+  { code: "ar", label: "AR", flag: "🇸🇾" },
 ];
 
 type Translations = {
@@ -117,7 +117,6 @@ const T: Record<LangCode, Translations> = {
       { q: "Hoe snel kunt u naar onze garage komen?", a: "In de meeste gevallen komen wij dezelfde dag of de volgende dag. Voor spoed kunt u ons direct benaderen via WhatsApp." },
       { q: "Brengt u uw eigen apparatuur mee?", a: "Ja, wij arriveren volledig uitgerust met professionele master-diagnose hardware en dealer-grade software. U hoeft niets voor te bereiden." },
       { q: "Wat zijn uw tarieven?", a: "De prijs hangt af van de benodigde dienst. Neem contact op voor een offerte — wij bespreken het probleem eerst en geven een duidelijke prijs voordat wij beginnen." },
-      { q: "Kunt u componentbeveiliging op VAG/BMW verwijderen?", a: "Ja, wij zijn gespecialiseerd in componentbeveiligingsverwijdering, IMMO-aanpassing en sleutelprogrammering voor VAG- en BMW-platformen met toegang op dealerniveau." },
     ],
   },
   en: {
@@ -172,7 +171,6 @@ const T: Record<LangCode, Translations> = {
       { q: "How quickly can you come to our garage?", a: "In most cases we respond same day or next day in Noord Brabant. For urgent cases, contact us directly via WhatsApp." },
       { q: "Do you bring your own equipment?", a: "Yes, we arrive fully equipped with professional master-level diagnostic hardware and dealer-grade software. No preparation needed on your end." },
       { q: "What do you charge?", a: "Pricing depends on the service required. Contact us for a quote — we discuss the issue first and provide a clear price before we start." },
-      { q: "Can you remove component protection on VAG/BMW?", a: "Yes, we specialise in component protection removal, IMMO adaptation, and key programming for VAG and BMW platforms using dealer-level access." },
     ],
   },
   de: {
@@ -227,7 +225,6 @@ const T: Record<LangCode, Translations> = {
       { q: "Wie schnell können Sie zu unserer Werkstatt kommen?", a: "In den meisten Fällen kommen wir am selben oder nächsten Tag in Noord Brabant. Für dringende Fälle kontaktieren Sie uns direkt über WhatsApp." },
       { q: "Bringen Sie Ihre eigene Ausrüstung mit?", a: "Ja, wir kommen vollständig ausgestattet mit professioneller Master-Diagnose-Hardware und Händler-Software. Sie müssen nichts vorbereiten." },
       { q: "Was berechnen Sie?", a: "Der Preis hängt vom benötigten Service ab. Kontaktieren Sie uns für ein Angebot — wir besprechen das Problem zuerst und nennen einen klaren Preis, bevor wir beginnen." },
-      { q: "Können Sie den Komponentenschutz bei VAG/BMW entfernen?", a: "Ja, wir sind spezialisiert auf Komponentenschutzentfernung, IMMO-Anpassung und Schlüsselprogrammierung für VAG- und BMW-Plattformen auf Händlerniveau." },
     ],
   },
   fr: {
@@ -282,7 +279,6 @@ const T: Record<LangCode, Translations> = {
       { q: "Combien de temps faut-il pour venir dans notre garage?", a: "Dans la plupart des cas, nous intervenons le jour même ou le lendemain dans Noord Brabant. Pour les urgences, contactez-nous directement via WhatsApp." },
       { q: "Apportez-vous votre propre équipement?", a: "Oui, nous arrivons entièrement équipés avec du matériel de diagnostic professionnel et des logiciels de niveau concessionnaire. Aucune préparation nécessaire." },
       { q: "Quels sont vos tarifs?", a: "Le prix dépend du service requis. Contactez-nous pour un devis — nous discutons d'abord du problème et fournissons un prix clair avant de commencer." },
-      { q: "Pouvez-vous supprimer la protection de composants VAG/BMW?", a: "Oui, nous sommes spécialisés dans la suppression de la protection de composants, l'adaptation IMMO et la programmation de clés pour les plateformes VAG et BMW." },
     ],
   },
   ar: {
@@ -337,7 +333,6 @@ const T: Record<LangCode, Translations> = {
       { q: "كم من الوقت يستغرق الوصول إلى ورشتنا؟", a: "في معظم الحالات نصل في نفس اليوم أو اليوم التالي في منطقة نورد برابانت. للحالات العاجلة، تواصل معنا مباشرة عبر واتساب." },
       { q: "هل تحضرون معداتكم الخاصة؟", a: "نعم، نصل مجهزين بالكامل بأجهزة تشخيص احترافية وبرامج على مستوى الوكالة. لا تحتاج إلى أي تحضير مسبق من جانبك." },
       { q: "ما هي أسعاركم؟", a: "يعتمد السعر على الخدمة المطلوبة. تواصل معنا للحصول على عرض سعر — نناقش المشكلة أولاً ونقدم سعراً واضحاً قبل البدء." },
-      { q: "هل يمكنكم إزالة حماية المكونات على VAG/BMW؟", a: "نعم، نتخصص في إزالة حماية المكونات وتكييف IMMO وبرمجة المفاتيح لمنصات VAG وBMW باستخدام وصول على مستوى الوكالة." },
     ],
   },
 };
@@ -411,24 +406,25 @@ export default function Home() {
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setDropdownOpen((o) => !o)}
-                className="flex items-center gap-1 px-2.5 py-1.5 border border-border hover:border-primary/60 text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 border border-border hover:border-primary/60 text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
                 data-testid="button-language-switcher"
                 aria-label="Switch language"
               >
-                <Globe className="w-3 h-3" />
+                <span className="text-base leading-none">{LANGUAGES.find(l => l.code === lang)?.flag}</span>
                 {lang.toUpperCase()}
               </button>
               {dropdownOpen && (
-                <div className="absolute top-full mt-1 end-0 bg-card border border-border shadow-2xl z-50 min-w-[72px]">
-                  {LANGUAGES.map(({ code, label }) => (
+                <div className="absolute top-full mt-1 end-0 bg-card border border-border shadow-2xl z-50 min-w-[88px]">
+                  {LANGUAGES.map(({ code, label, flag }) => (
                     <button
                       key={code}
                       onClick={() => { setLang(code); setDropdownOpen(false); }}
-                      className={`w-full text-start px-4 py-2 font-mono text-xs transition-colors hover:bg-primary/10 hover:text-primary ${
-                        code === lang ? "text-primary bg-primary/8" : "text-muted-foreground"
+                      className={`w-full text-start px-4 py-2 font-mono text-xs transition-colors hover:bg-primary/10 hover:text-primary flex items-center gap-2 ${
+                        code === lang ? "text-primary bg-primary/5" : "text-muted-foreground"
                       }`}
                       data-testid={`button-lang-${code}`}
                     >
+                      <span className="text-base leading-none">{flag}</span>
                       {label}
                     </button>
                   ))}
@@ -627,11 +623,6 @@ export default function Home() {
                   vortexcardiag@gmail.com
                 </a>
               </div>
-              <div className="flex items-center gap-4 border border-border p-4">
-                <Cpu className="w-4 h-4 text-muted-foreground shrink-0" />
-                <span className="text-muted-foreground shrink-0 text-xs">{t.kvkLabel}:</span>
-                <span className="text-foreground">99894343</span>
-              </div>
             </div>
           </div>
 
@@ -754,6 +745,11 @@ export default function Home() {
           </div>
           <p className="font-mono text-xs text-muted-foreground text-center">
             &copy; {new Date().getFullYear()} — {t.footer}
+          </p>
+        </div>
+        <div className="border-t border-border/50 mt-6 pt-4 text-center">
+          <p className="font-mono text-[10px] text-muted-foreground/50 tracking-widest">
+            {t.kvkLabel}: 99894343
           </p>
         </div>
       </footer>
