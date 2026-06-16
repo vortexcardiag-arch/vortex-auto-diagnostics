@@ -57,33 +57,34 @@ html {
   --background: 0 0% 10%;
   --foreground: 0 0% 100%;
   --border: 0 0% 20%;
-  
+
   --card: 0 0% 13%;
   --card-foreground: 0 0% 100%;
   --card-border: 0 0% 25%;
-  
+
   --popover: 0 0% 13%;
   --popover-foreground: 0 0% 100%;
   --popover-border: 0 0% 25%;
-  
-  --primary: 212 100% 48%;
+
+  /* Metallic Red */
+  --primary: 4 72% 44%;
   --primary-foreground: 0 0% 100%;
-  
+
   --secondary: 0 0% 20%;
   --secondary-foreground: 0 0% 100%;
-  
+
   --muted: 0 0% 20%;
-  --muted-foreground: 0 0% 70%;
-  
-  --accent: 212 100% 48%;
+  --muted-foreground: 0 0% 68%;
+
+  --accent: 4 72% 44%;
   --accent-foreground: 0 0% 100%;
-  
-  --destructive: 0 100% 50%;
+
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  
-  --input: 0 0% 25%;
-  --ring: 212 100% 48%;
-  
+
+  --input: 0 0% 22%;
+  --ring: 4 72% 44%;
+
   --radius: 0.5rem;
 }
 
